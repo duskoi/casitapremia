@@ -48,14 +48,14 @@ es:{t:'Feliz Navidad',p:['Las luces de la terraza están encendidas y nos hemos 
 fr:{t:'Joyeux Noël',p:['Les lumières de la terrasse sont allumées, et nous pensons à celles et ceux qui sont passés par ici.','Merci d’avoir choisi la casita. Nous vous souhaitons des fêtes paisibles, autour d’une bonne table et en bonne compagnie, et une nouvelle année pleine de voyages.','Quand vous aurez envie de revoir la mer, vous savez où nous trouver.'],f:'Amitiés de Casita Premià',a:'La terrasse de la casita à la tombée de la nuit, guirlandes allumées, décorations de Noël, poinsettias et une étoile filante dans le ciel'},
 en:{t:'Merry Christmas',p:['The terrace lights are on, and we are thinking of everyone who has stayed here.','Thank you for choosing the casita. We wish you a peaceful holiday with good food and good company, and a new year full of travels.','Whenever you want to see the sea again, you know where to find us.'],f:'Warm wishes from Casita Premià',a:'The casita terrace at dusk, with the lights on, Christmas decorations, poinsettias and a comet star in the sky'},
 de:{t:'Frohe Weihnachten',p:['Die Lichter auf der Terrasse brennen, und wir denken an alle, die hier zu Gast waren.','Danke, dass ihr euch für die Casita entschieden habt. Wir wünschen euch ruhige Feiertage mit gutem Essen und lieben Menschen und ein neues Jahr voller Reisen.','Wenn ihr das Meer wiedersehen möchtet, wisst ihr, wo ihr uns findet.'],f:'Herzliche Grüße von Casita Premià',a:'Die Terrasse der Casita in der Dämmerung, mit Lichterkette, Weihnachtsschmuck, Weihnachtssternen und einem Kometen am Himmel'}};
-// Opción del enlace: ?l=fr elige el idioma
+// Se abre en castellano; ?l=fr en el enlace elige otro idioma
 const q=new URLSearchParams(location.search),$=i=>document.getElementById(i);
 function pon(l){const t=T[l];document.documentElement.lang=l;document.title=t.t+' · Casita Premià';$('titulo').textContent=t.t;$('portada').alt=t.a;$('firma').textContent=t.f;
 $('texto').replaceChildren(...t.p.map(x=>{const p=document.createElement('p');p.textContent=x;return p}));
 document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>pon(b.dataset.l));
-const pedido=q.get('l'),nav=(navigator.language||'es').slice(0,2);
-pon(T[pedido]?pedido:T[nav]?nav:/^(ca|gl|eu)$/.test(nav)?'es':'en');
+const pedido=q.get('l');
+pon(T[pedido]?pedido:'es');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 const c=$('nieve'),x=c.getContext('2d');let W,H,D;
 const mide=()=>{D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);x.fillStyle='#fff'};
